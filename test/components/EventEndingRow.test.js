@@ -46,6 +46,7 @@ function makeBaseProps(events, overrides = {}) {
     selected: null,
     isAllDay: false,
     resizable: false,
+    getNow: () => new Date(2023, 0, 11),
     ...overrides,
   }
 }
