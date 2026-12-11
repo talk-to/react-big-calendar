@@ -324,7 +324,6 @@ export default class TimeGrid extends Component {
 
         if (
           accessors.allDay(event) ||
-          localizer.startAndEndAreDateOnly(eStart, eEnd) ||
           (!showMultiDayTimes && !localizer.isSameDate(eStart, eEnd))
         ) {
           allDayEvents.push(event)
@@ -352,7 +351,7 @@ export default class TimeGrid extends Component {
       selected,
       allDayMaxRows: this.props.showAllEvents
         ? Infinity
-        : this.props.allDayMaxRows ?? Infinity,
+        : (this.props.allDayMaxRows ?? Infinity),
       resources: this.memoizedResources(resources, accessors),
       selectable: this.props.selectable,
       accessors,
